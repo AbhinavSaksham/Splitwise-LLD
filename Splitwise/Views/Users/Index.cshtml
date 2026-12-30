@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Users</h1>
+
+            <p>
+                Manage users in your Splitwise system.
+            </p>
+        </div>
+
+        <a href="/Users/Create" class="btn btn-primary">
+            + Add User
+        </a>
+
+    </div>
+
+
+    <section class="card">
+
+        <div class="card-header">
+
+            <div>
+                <h2>All Users</h2>
+                <p>Users currently registered.</p>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Actions</th>
+                </tr>
+
+                </thead>
+
+                <tbody id="usersTableBody">
+
+                <tr>
+
+                    <td colspan="3">
+
+                        <div class="empty-state compact">
+
+                            <div class="empty-icon">
+                                👤
+                            </div>
+
+                            <h3>No users found</h3>
+
+                            <p>
+                                Add a user to get started.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/users.js"></script>
+
+}

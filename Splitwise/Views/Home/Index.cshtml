@@ -1,0 +1,281 @@
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var totalUsers = ViewBag.TotalUsers ?? 0;
+    var totalGroups = ViewBag.TotalGroups ?? 0;
+    var youOwe = ViewBag.YouOwe ?? 0m;
+    var youAreOwed = ViewBag.YouAreOwed ?? 0m;
+
+    var currency = System.Globalization.CultureInfo.GetCultureInfo("en-IN");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/dashboard.css"
+          asp-append-version="true" />
+}
+
+<div class="dashboard-page">
+
+    <!-- =========================
+         DASHBOARD HEADER
+    ========================== -->
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's an overview of your shared expenses.</p>
+        </div>
+
+        <a asp-controller="Expenses"
+           asp-action="Create"
+           class="mac-button primary-button">
+            <span>＋</span> Add Expense
+        </a>
+    </div>
+
+
+    <!-- =========================
+         STATISTICS CARDS
+    ========================== -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-label">
+                <span>👤</span> Total Users
+            </div>
+
+            <div class="stat-value">
+                @totalUsers
+            </div>
+
+            <div class="stat-description">
+                Registered members
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-label">
+                <span>👥</span> Total Groups
+            </div>
+
+            <div class="stat-value">
+                @totalGroups
+            </div>
+
+            <div class="stat-description">
+                Your expense groups
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-label">
+                <span>↗</span> You Owe
+            </div>
+
+            <div class="stat-value negative">
+                @(((decimal)youOwe).ToString("C", currency))
+            </div>
+
+            <div class="stat-description">
+                Your outstanding balance
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-label">
+                <span>↙</span> You Are Owed
+            </div>
+
+            <div class="stat-value positive">
+                @(((decimal)youAreOwed).ToString("C", currency))
+            </div>
+
+            <div class="stat-description">
+                Money owed to you
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         GROUPS AND EXPENSES
+    ========================== -->
+
+    <div class="dashboard-grid">
+
+        <!-- YOUR GROUPS -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Your Groups</h2>
+                    <p>Groups where you share expenses.</p>
+                </div>
+
+                <a asp-controller="Groups"
+                   asp-action="Index">
+                    View all →
+                </a>
+            </div>
+
+            <div class="empty-state">
+
+                <div class="empty-icon">👥</div>
+
+                <h3>No groups to display</h3>
+
+                <p>
+                    Create a group with friends or family
+                    to start splitting expenses.
+                </p>
+
+                <a asp-controller="Groups"
+                   asp-action="Create"
+                   class="mac-button">
+                    ＋ Create Group
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT EXPENSES -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Recent Expenses</h2>
+                    <p>Your latest shared expenses.</p>
+                </div>
+
+                <a asp-controller="Expenses"
+                   asp-action="Index">
+                    View all →
+                </a>
+            </div>
+
+            <div class="empty-state">
+
+                <div class="empty-icon">💳</div>
+
+                <h3>No expenses to display</h3>
+
+                <p>
+                    Your recent expenses will appear here
+                    once you start adding them.
+                </p>
+
+                <a asp-controller="Expenses"
+                   asp-action="Create"
+                   class="mac-button">
+                    ＋ Add Expense
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =========================
+         QUICK ACTIONS
+    ========================== -->
+
+    <section class="quick-actions-section">
+
+        <div class="panel-header">
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Quick access to frequently used operations.</p>
+            </div>
+        </div>
+
+
+        <div class="mac-quick-actions-panel">
+
+            <!-- ADD USER -->
+
+            <a asp-controller="Users"
+               asp-action="Index"
+               class="mac-preference-pane">
+
+                <span class="preference-icon">👤</span>
+
+                <div>
+                    <strong>Manage Users</strong>
+                    <small>Add or manage application users</small>
+                </div>
+
+                <span class="action-arrow">→</span>
+
+            </a>
+
+
+            <!-- CREATE GROUP -->
+
+            <a asp-controller="Groups"
+               asp-action="Create"
+               class="mac-preference-pane">
+
+                <span class="preference-icon">👥</span>
+
+                <div>
+                    <strong>Create Group</strong>
+                    <small>Start a new expense group</small>
+                </div>
+
+                <span class="action-arrow">→</span>
+
+            </a>
+
+
+            <!-- ADD EXPENSE -->
+
+            <a asp-controller="Expenses"
+               asp-action="Create"
+               class="mac-preference-pane">
+
+                <span class="preference-icon">💰</span>
+
+                <div>
+                    <strong>Add Expense</strong>
+                    <small>Record a shared expense</small>
+                </div>
+
+                <span class="action-arrow">→</span>
+
+            </a>
+
+
+            <!-- VIEW BALANCES -->
+
+            <a asp-controller="Balances"
+               asp-action="Index"
+               class="mac-preference-pane">
+
+                <span class="preference-icon">⚖️</span>
+
+                <div>
+                    <strong>View Balances</strong>
+                    <small>Check who owes whom</small>
+                </div>
+
+                <span class="action-arrow">→</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>

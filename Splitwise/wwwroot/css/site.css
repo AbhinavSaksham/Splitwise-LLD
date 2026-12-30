@@ -1,0 +1,391 @@
+
+/* =====================================================
+   MACOS APP - GLOBAL STYLES
+   wwwroot/css/site.css
+===================================================== */
+
+/* ROOT VARIABLES */
+
+:root {
+    --mac-bg-color: #ECECEC;
+    --mac-window-bg: #F6F6F6;
+    --mac-sidebar-bg: #EAEAEA;
+    --mac-border-color: #D1D1D1;
+    --mac-accent-blue: #007AFF;
+    --mac-text-color: #1F2937;
+    --mac-text-secondary: #7F8C8D;
+    --mac-border-radius: 6px;
+}
+
+
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--mac-bg-color);
+    font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: var(--mac-text-color);
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* =====================================================
+   MACOS APPLICATION WINDOW
+===================================================== */
+
+.mac-window {
+    background-color: var(--mac-window-bg);
+    border: 1px solid #B0B0B0;
+    border-radius: var(--mac-border-radius);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    min-height: 85vh;
+    max-width: 1200px;
+    margin: 40px auto;
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   TITLE BAR
+===================================================== */
+
+.mac-titlebar {
+    height: 38px;
+    min-height: 38px;
+    background: linear-gradient(to bottom, #F5F5F7, #DCDCDD);
+    border-bottom: 1px solid #B5B5B6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    position: relative;
+    user-select: none;
+}
+
+.traffic-lights {
+    display: flex;
+    gap: 8px;
+}
+
+.traffic-lights .light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.traffic-lights .close {
+    background-color: #FF5F56;
+    border: 0.5px solid #E0443E;
+}
+
+.traffic-lights .minimize {
+    background-color: #FFBD2E;
+    border: 0.5px solid #DEA123;
+}
+
+.traffic-lights .maximize {
+    background-color: #27C93F;
+    border: 0.5px solid #1AAB29;
+}
+
+.mac-titlebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4A4A4A;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+/* =====================================================
+   MAIN APPLICATION CONTAINER
+===================================================== */
+
+.mac-container {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   SIDEBAR NAVIGATION
+===================================================== */
+
+.mac-sidebar {
+    width: 220px;
+    min-width: 220px;
+    background-color: var(--mac-sidebar-bg);
+    border-right: 1px solid #C5C5C5;
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-category {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8C8C8C;
+    text-transform: uppercase;
+    padding-left: 10px;
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s ease;
+}
+
+.sidebar-item:hover {
+    background-color: #DADADA;
+}
+
+.sidebar-item.active {
+    background: linear-gradient(to bottom, #0088FF, #007AFF);
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   CONTENT VIEWPORT
+===================================================== */
+
+.mac-viewport {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+    background-color: #FFFFFF;
+    overflow-y: auto;
+}
+
+
+/* =====================================================
+   COMMON GRIDS
+===================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+
+/* =====================================================
+   COMMON STAT CARDS
+===================================================== */
+
+.stat-card {
+    background: #FFFFFF;
+    border: 1px solid var(--mac-border-color);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.stat-label {
+    color: var(--mac-text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.positive {
+    color: #34C759;
+}
+
+.negative {
+    color: #FF3B30;
+}
+
+
+/* =====================================================
+   PREFERENCE PANELS
+===================================================== */
+
+.mac-quick-actions-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.mac-preference-pane {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FAFAFA;
+    border: 1px solid var(--mac-border-color);
+    border-radius: var(--mac-border-radius);
+    padding: 12px;
+    text-decoration: none;
+    color: var(--mac-text-color);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: transform 0.08s ease, background-color 0.1s ease;
+}
+
+.mac-preference-pane:hover {
+    background-color: #F2F2F2;
+    transform: translateY(-1px);
+}
+
+.mac-preference-pane.selected {
+    border-color: var(--mac-accent-blue);
+    background-color: #F0F7FF;
+}
+
+.preference-icon {
+    font-size: 20px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   COMMON BUTTONS
+===================================================== */
+
+.mac-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #FFFFFF, #EDEDED);
+    border: 1px solid #B5B5B5;
+    border-radius: var(--mac-border-radius);
+    color: var(--mac-text-color);
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.mac-button:hover {
+    background: #E8E8E8;
+}
+
+.mac-button:active,
+.mac-button.button-clicked {
+    transform: scale(0.98);
+}
+
+
+/* =====================================================
+   WINDOW CONTROLS
+===================================================== */
+
+.mac-window.minimized .mac-container {
+    display: none;
+}
+
+.mac-window.maximized {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .mac-window {
+        margin: 0;
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+    }
+
+    .mac-sidebar {
+        width: 170px;
+        min-width: 170px;
+    }
+
+    .mac-viewport {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .mac-sidebar {
+        width: 60px;
+        min-width: 60px;
+        padding: 12px 5px;
+    }
+
+    .sidebar-category {
+        display: none;
+    }
+
+    .sidebar-item {
+        justify-content: center;
+        padding: 10px 5px;
+        font-size: 0;
+    }
+
+    .mac-viewport {
+        padding: 14px;
+    }
+
+}

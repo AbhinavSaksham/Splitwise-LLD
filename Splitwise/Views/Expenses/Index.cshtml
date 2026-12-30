@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Expenses</h1>
+
+            <p>
+                View and manage shared expenses.
+            </p>
+
+        </div>
+
+        <a href="/Expenses/Create"
+           class="btn btn-primary">
+
+            + Add Expense
+
+        </a>
+
+    </div>
+
+
+    <section class="card">
+
+        <div class="card-header">
+
+            <div>
+                <h2>Expense History</h2>
+
+                <p>
+                    All recorded expenses.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                <tr>
+
+                    <th>Expense ID</th>
+                    <th>Payer</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                    <th>Split Type</th>
+                    <th>Actions</th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody id="expensesTableBody">
+
+                <tr>
+
+                    <td colspan="6">
+
+                        <div class="empty-state compact">
+
+                            <div class="empty-icon">
+                                💳
+                            </div>
+
+                            <h3>No expenses found</h3>
+
+                            <p>
+                                Add an expense to start tracking.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/expenses.js"></script>
+
+}

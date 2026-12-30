@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/css/balances.css",
+      "PackagePath": "staticwebassets/css/balances.css"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/css/dashboard.css",
+      "PackagePath": "staticwebassets/css/dashboard.css"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/css/expenses.css",
+      "PackagePath": "staticwebassets/css/expenses.css"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/css/site.css",
+      "PackagePath": "staticwebassets/css/site.css"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/css/users.css",
+      "PackagePath": "staticwebassets/css/users.css"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/js/balances.js",
+      "PackagePath": "staticwebassets/js/balances.js"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/js/expenses.js",
+      "PackagePath": "staticwebassets/js/expenses.js"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/js/groups.js",
+      "PackagePath": "staticwebassets/js/groups.js"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/js/site.js",
+      "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "/Users/abhinavpandey/RiderProjects/Splitwise/Splitwise/wwwroot/js/users.js",
+      "PackagePath": "staticwebassets/js/users.js"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.Splitwise.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.Splitwise.props",
+      "PackagePath": "build\\Splitwise.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.Splitwise.props",
+      "PackagePath": "buildMultiTargeting\\Splitwise.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.Splitwise.props",
+      "PackagePath": "buildTransitive\\Splitwise.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

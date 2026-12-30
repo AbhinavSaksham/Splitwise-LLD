@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Splitwise</title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css" />
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Splitwise
+    </div>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="#users">Users</a>
+        <a href="#groups">Groups</a>
+        <a href="#expenses">Expenses</a>
+        <a href="#balances">Balances</a>
+        <a href="#history">History</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    @RenderBody()
+
+</main>
+
+@* <script src="~/js/site.js"></script> *@
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

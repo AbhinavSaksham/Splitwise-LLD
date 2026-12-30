@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Create Group";
+}
+
+<div class="page-container narrow">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Create Group</h1>
+
+            <p>
+                Create a group for shared expenses.
+            </p>
+        </div>
+
+        <a href="/Groups" class="btn btn-secondary">
+            ← Back
+        </a>
+
+    </div>
+
+
+    <section class="card">
+
+        <form id="createGroupForm">
+
+            <div class="form-group">
+
+                <label for="groupName">
+                    Group Name
+                </label>
+
+                <input
+                    type="text"
+                    id="groupName"
+                    name="name"
+                    placeholder="Enter group name"
+                    required />
+
+                <span class="form-hint">
+                    Example: Goa Trip, Apartment, Team Lunch
+                </span>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a href="/Groups"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    Create Group
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/groups.js"></script>
+
+}

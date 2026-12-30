@@ -1,0 +1,280 @@
+@{
+    ViewData["Title"] = "Add Expense";
+}
+
+<div class="page-container narrow-wide">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Add Expense</h1>
+
+            <p>
+                Record and split a shared expense.
+            </p>
+
+        </div>
+
+        <a href="/Expenses"
+           class="btn btn-secondary">
+
+            ← Back
+
+        </a>
+
+    </div>
+
+
+    <section class="card">
+
+        <form id="expenseForm">
+
+
+            <!-- Basic Information -->
+
+            <div class="section-title">
+
+                <h2>Expense Details</h2>
+
+                <p>
+                    Enter the basic information about the expense.
+                </p>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="groupId">
+                        Group ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="groupId"
+                        placeholder="101"
+                        required />
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="payerId">
+                        Payer ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="payerId"
+                        placeholder="1"
+                        required />
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="amount">
+                        Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        step="0.01"
+                        min="0"
+                        placeholder="100.00"
+                        required />
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Food"
+                        required />
+
+                </div>
+
+            </div>
+
+
+            <!-- Split Type -->
+
+            <div class="section-title split-heading">
+
+                <h2>Split Method</h2>
+
+                <p>
+                    Select how the expense should be distributed.
+                </p>
+
+            </div>
+
+
+            <div class="split-options">
+
+
+                <label class="split-option active">
+
+                    <input
+                        type="radio"
+                        name="splitType"
+                        value="Equal"
+                        checked
+                        onchange="changeSplitType()" />
+
+                    <div>
+
+                        <strong>
+                            Equal Split
+                        </strong>
+
+                        <span>
+                            Divide the expense equally.
+                        </span>
+
+                    </div>
+
+                </label>
+
+
+                <label class="split-option">
+
+                    <input
+                        type="radio"
+                        name="splitType"
+                        value="Percentage"
+                        onchange="changeSplitType()" />
+
+                    <div>
+
+                        <strong>
+                            Percentage Split
+                        </strong>
+
+                        <span>
+                            Assign a percentage to each participant.
+                        </span>
+
+                    </div>
+
+                </label>
+
+
+                <label class="split-option">
+
+                    <input
+                        type="radio"
+                        name="splitType"
+                        value="Exact"
+                        onchange="changeSplitType()" />
+
+                    <div>
+
+                        <strong>
+                            Exact Split
+                        </strong>
+
+                        <span>
+                            Assign an exact amount to each participant.
+                        </span>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+            <!-- Dynamic participants -->
+
+            <div class="section-title">
+
+                <h2>Participants</h2>
+
+                <p id="splitDescription">
+                    Enter the users who should share this expense.
+                </p>
+
+            </div>
+
+
+            <div id="participantsContainer">
+
+                <div class="participant-row">
+
+                    <input
+                        type="number"
+                        class="participant-id"
+                        placeholder="User ID" />
+
+                    <span class="split-value equal-value">
+                        Equal
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="addParticipant()">
+
+                + Add Participant
+
+            </button>
+
+
+            <!-- Result -->
+
+            <div id="expenseMessage"></div>
+
+
+            <!-- Actions -->
+
+            <div class="form-actions">
+
+                <a href="/Expenses"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    Add Expense
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/expenses.js"></script>
+
+}

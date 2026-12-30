@@ -1,0 +1,166 @@
+@{
+    ViewData["Title"] = "Group Details";
+}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+
+            <div class="breadcrumb">
+                <a href="/Groups">Groups</a>
+                <span>›</span>
+                <span>Group Details</span>
+            </div>
+
+            <h1 id="groupName">
+                Group
+            </h1>
+
+            <p id="groupDescription">
+                Group expenses and members.
+            </p>
+
+        </div>
+
+        <a href="/Expenses/Create"
+           class="btn btn-primary">
+
+            + Add Expense
+
+        </a>
+
+    </div>
+
+
+    <!-- Members -->
+
+    <section class="card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Members</h2>
+
+                <p>
+                    People participating in this group.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="members-grid"
+             id="membersContainer">
+
+            <div class="member-card">
+
+                <div class="user-avatar">
+                    U
+                </div>
+
+                <div>
+                    <strong>User</strong>
+                    <small>User ID: 1</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="add-member">
+
+            <input
+                id="memberUserId"
+                type="number"
+                placeholder="User ID" />
+
+            <button
+                id="addMemberButton"
+                class="btn btn-secondary">
+
+                Add Member
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Expenses -->
+
+    <section class="card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Expenses</h2>
+
+                <p>
+                    Expenses recorded in this group.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Payer</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>Split</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="groupExpensesBody">
+
+                    <tr>
+
+                        <td colspan="5">
+
+                            <div class="empty-state compact">
+
+                                <h3>No expenses</h3>
+
+                                <p>
+                                    Add an expense to this group.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/groups.js"></script>
+
+}
